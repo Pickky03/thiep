@@ -1,0 +1,19 @@
+{
+    "id": "love-001",
+    "type": "love",
+    "title": "My Universe",
+    "recipient": "MINH ANH",
+    "sender": "YOUR LOVE",
+    "date": "2026-12-25",
+    "message": "You are my favorite person in this universe.",
+    "music": {
+        "src": "/music/love.mp3",
+        "autoplay": false,
+        "volume": 0.5
+    },
+    "theme": {
+        "primary": "#ff1744",
+        "secondary": "#ff99bb",
+        "background": "#05000c"
+    }
+}

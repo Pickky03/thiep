@@ -1,26 +1,970 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05000c;
+  --foreground: #ffffff;
+
+  --primary: #ff1744;
+  --secondary: #ff80ab;
+  --text-muted: #ffb6d0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Loading */
+
+.loading-screen,
+.error-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: #05000c;
+  color: white;
+  text-align: center;
+}
+
+.loading-heart {
+  color: #ff1744;
+  font-size: 65px;
+  animation: loadingBeat 1s infinite;
+  text-shadow: 0 0 30px #ff1744;
+}
+
+.loading-screen h2,
+.error-screen h2 {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.loading-bar {
+  width: 180px;
+  height: 3px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #33202c;
+}
+
+.loading-progress {
+  width: 40%;
+  height: 100%;
+  background: #ff3366;
+  animation: loadingMove 1.2s infinite ease-in-out;
+}
+
+@keyframes loadingBeat {
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes loadingMove {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Error */
+
+.error-icon {
+  font-size: 55px;
+}
+
+.error-screen p {
+  color: #c5b8c8;
+  font-size: 14px;
+}
+
+.retry-button {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 25px;
+  background: #ff1744;
+  color: white;
+}
+
+/* Card Preview */
+
+.card-preview {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.card-content {
+  width: 100%;
+  max-width: 600px;
+}
+
+.card-label {
+  display: block;
+  color: #ff99bb;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.card-content h1 {
+  font-size: clamp(32px, 7vw, 65px);
+  text-shadow: 0 0 30px #ff1744;
+}
+
+.card-content p {
+  margin-top: 25px;
+  color: #ffb6d0;
+  line-height: 1.8;
+}
+
+.card-date,
+.card-sender {
+  margin-top: 25px;
+  color: #ff99bb;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.love-card {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #05000c;
+}
+
+.heart-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+}
+
+.heart-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.love-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.love-content h1 {
+  color: #ff80ab;
+  font-size: 2rem;
+}
+
+.love-content h2 {
+  color: white;
+  font-size: 1.5rem;
+}
+
+.love-content p {
+  color: #ffb6d0;
+  max-width: 600px;
+}
+
+/* =================================
+   LOVE BACKGROUND - SOFT PINK
+================================= */
+
+.love-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(255, 218, 235, 0.95) 0%,
+      rgba(255, 192, 220, 0.65) 35%,
+      rgba(255, 230, 241, 0.95) 75%,
+      #fff5f9 100%);
+}
+
+/* Ánh sáng mềm */
+
+.pink-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+.pink-glow-one {
+  top: 10%;
+  left: 10%;
+  background: #ff91bd;
+}
+
+.pink-glow-two {
+  right: 5%;
+  bottom: 5%;
+  background: #ffc2dc;
+  animation-delay: 2s;
+}
+
+@keyframes glowPulse {
+  from {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+/* Trái tim bay */
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  color: rgba(255, 85, 150, 0.35);
+  font-size: 25px;
+  animation: floatHeart 12s linear infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  85% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* Vị trí từng trái tim */
+
+.heart-1 {
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.heart-2 {
+  left: 14%;
+  animation-delay: 3s;
+  font-size: 18px;
+}
+
+.heart-3 {
+  left: 25%;
+  animation-delay: 6s;
+  font-size: 30px;
+}
+
+.heart-4 {
+  left: 35%;
+  animation-delay: 1s;
+}
+
+.heart-5 {
+  left: 45%;
+  animation-delay: 5s;
+  font-size: 20px;
+}
+
+.heart-6 {
+  left: 55%;
+  animation-delay: 8s;
+}
+
+.heart-7 {
+  left: 65%;
+  animation-delay: 2s;
+  font-size: 32px;
+}
+
+.heart-8 {
+  left: 75%;
+  animation-delay: 7s;
+}
+
+.heart-9 {
+  left: 85%;
+  animation-delay: 4s;
+  font-size: 19px;
+}
+
+.heart-10 {
+  left: 95%;
+  animation-delay: 9s;
+}
+
+.heart-11 {
+  left: 30%;
+  animation-delay: 10s;
+  font-size: 16px;
+}
+
+.heart-12 {
+  left: 70%;
+  animation-delay: 11s;
+  font-size: 22px;
+}
+
+/* Hạt sáng */
+
+.pink-sparkles {
+  position: absolute;
+  inset: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.7);
+  animation: sparklePulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes sparklePulse {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.sparkle-1 {
+  top: 10%;
+  left: 10%;
+}
+
+.sparkle-2 {
+  top: 20%;
+  left: 25%;
+  animation-delay: 1s;
+}
+
+.sparkle-3 {
+  top: 30%;
+  left: 80%;
+  animation-delay: 2s;
+}
+
+.sparkle-4 {
+  top: 45%;
+  left: 15%;
+  animation-delay: .5s;
+}
+
+.sparkle-5 {
+  top: 55%;
+  left: 90%;
+  animation-delay: 1.5s;
+}
+
+.sparkle-6 {
+  top: 70%;
+  left: 20%;
+  animation-delay: 2.5s;
+}
+
+.sparkle-7 {
+  top: 80%;
+  left: 45%;
+  animation-delay: .8s;
+}
+
+.sparkle-8 {
+  top: 15%;
+  left: 65%;
+  animation-delay: 1.8s;
+}
+
+.sparkle-9 {
+  top: 90%;
+  left: 75%;
+  animation-delay: .3s;
+}
+
+.sparkle-10 {
+  top: 35%;
+  left: 50%;
+  animation-delay: 2.2s;
+}
+
+.sparkle-11 {
+  top: 65%;
+  left: 60%;
+  animation-delay: 1.2s;
+}
+
+.sparkle-12 {
+  top: 25%;
+  left: 95%;
+  animation-delay: 2.7s;
+}
+
+.sparkle-13 {
+  top: 5%;
+  left: 40%;
+  animation-delay: .6s;
+}
+
+.sparkle-14 {
+  top: 50%;
+  left: 35%;
+  animation-delay: 1.4s;
+}
+
+.sparkle-15 {
+  top: 75%;
+  left: 85%;
+  animation-delay: 2.4s;
+}
+
+.sparkle-16 {
+  top: 40%;
+  left: 5%;
+  animation-delay: .9s;
+}
+
+.sparkle-17 {
+  top: 85%;
+  left: 15%;
+  animation-delay: 1.7s;
+}
+
+.sparkle-18 {
+  top: 12%;
+  left: 88%;
+  animation-delay: 2.1s;
+}
+
+.sparkle-19 {
+  top: 60%;
+  left: 42%;
+  animation-delay: .4s;
+}
+
+.sparkle-20 {
+  top: 95%;
+  left: 55%;
+  animation-delay: 1.9s;
+}
+
+.sparkle-21 {
+  top: 18%;
+  left: 48%;
+  animation-delay: 2.6s;
+}
+
+.sparkle-22 {
+  top: 48%;
+  left: 72%;
+  animation-delay: .7s;
+}
+
+.sparkle-23 {
+  top: 78%;
+  left: 32%;
+  animation-delay: 1.6s;
+}
+
+.sparkle-24 {
+  top: 32%;
+  left: 92%;
+  animation-delay: 2.3s;
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pink-glow,
+  .floating-heart,
+  .sparkle {
+    animation: none;
+  }
+}
+
+.love-scene-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.love-scene-wrapper canvas {
+  position: relative;
+  z-index: 1;
+}
+
+/* CHRISTMAS PAGE */
+
+
+/* =================================
+   CHRISTMAS PAGE
+================================= */
+
+.christmas-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #05070d;
+  color: white;
+  text-align: center;
+}
+
+/* =================================
+   CẢNH 1: TUYẾT RƠI
+================================= */
+
+.snowfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 8px rgba(255, 255, 255, .8);
+  user-select: none;
+  animation: snowFall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(35px, 50vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* =================================
+   CẢNH 2: TUYẾT PHỦ MẶT ĐẤT
+================================= */
+
+.snow-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  animation: snowGroundAppear 8s ease-out forwards;
+}
+
+.snow-surface {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 65%;
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+  background: linear-gradient(to bottom,
+      #ffffff 0%,
+      #f5faff 35%,
+      #dceafa 100%);
+  box-shadow:
+    0 -10px 35px rgba(255, 255, 255, .35),
+    0 -2px 15px rgba(200, 225, 255, .5);
+}
+
+.snow-hill-one {
+  position: absolute;
+  bottom: 15%;
+  left: -15%;
+  width: 75%;
+  height: 40%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #e8f3ff);
+  box-shadow: 0 -5px 25px rgba(255, 255, 255, .25);
+}
+
+.snow-hill-two {
+  position: absolute;
+  bottom: 10%;
+  right: -20%;
+  width: 80%;
+  height: 45%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #dceafa);
+}
+
+@keyframes snowGroundAppear {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* =================================
+   CẢNH 3: VIDEO GIÁNG SINH
+================================= */
+
+.christmas-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  animation: videoAppear 2.5s ease 9s forwards;
+}
+
+@keyframes videoAppear {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =================================
+   CHRISTMAS LETTER CARD - MẪU 5
+================================= */
+
+.christmas-greeting {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+
+  width: min(88%, 520px);
+  padding: 42px 35px;
+  box-sizing: border-box;
+
+  text-align: center;
+  color: #542c25;
+
+  background:
+    radial-gradient(ellipse at top left, #fffdf1, transparent 55%),
+    linear-gradient(135deg, #fff9e9, #f8e9cb);
+
+  border: 5px double #a83232;
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.18),
+    0 18px 55px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  animation: greetingAppear 2s ease 13s forwards;
+}
+
+/* Họa tiết góc thiệp */
+.christmas-greeting::before {
+  content: "🎄  ✦  ❄  ✦  🎄";
+  display: block;
+  margin-bottom: 20px;
+  font-size: 22px;
+  letter-spacing: 5px;
+}
+
+.christmas-greeting::after {
+  content: "❄  ✦  ❄";
+  display: block;
+  margin-top: 22px;
+  color: #a83232;
+  letter-spacing: 10px;
+}
+
+/* Người nhận */
+.card-recipient {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #80513d;
+  margin-bottom: 15px;
+}
+
+/* Tiêu đề */
+.christmas-greeting h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: bold;
+  color: #a3262d;
+  text-shadow: 1px 2px 1px rgba(255, 255, 255, .8);
+  margin: 0 0 12px;
+}
+
+/* Dòng phụ */
+.card-subtitle {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #94704d;
+  margin-bottom: 25px;
+}
+
+/* Lời chúc */
+.card-message {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #593b31;
+  white-space: pre-line;
+}
+
+/* Chữ ký */
+.card-signature {
+  margin-top: 25px;
+  font-family: cursive;
+  font-size: 25px;
+  font-style: italic;
+  color: #a3262d;
+}
+
+/* Người gửi */
+.card-sender {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: #80513d;
+  font-style: italic;
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes greetingAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+  .christmas-greeting {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .card-message {
+    font-size: 15px;
+  }
+}
+
+
+/* =================================
+   RESPONSIVE - ĐIỆN THOẠI
+================================= */
+
+@media (max-width: 600px) {
+  .snow-ground {
+    height: 35%;
+  }
+
+  .snow-surface {
+    height: 70%;
+  }
+
+  .christmas-greeting {
+    padding: 22px;
+  }
+}
+
+/* Tinh chỉnh kích thước thiệp */
+.christmas-greeting {
+  width: min(88%, 500px);
+  max-height: 90svh;
+
+  padding: 30px 28px;
+}
+
+.christmas-greeting::before {
+  margin-bottom: 14px;
+}
+
+.card-subtitle {
+  margin-bottom: 18px;
+}
+
+.card-message {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.card-signature {
+  margin-top: 18px;
+}
+
+.card-sender {
+  margin-top: 8px;
+}
+
+.christmas-greeting::after {
+  margin-top: 15px;
+}
+
+/* NÚT BẬT TẮT NHẠC */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 30px;
+
+  background: rgba(120, 25, 35, .85);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .25);
+
+  transition: .3s ease;
+}
+
+.music-toggle:hover {
+  background: #a3262d;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .music-toggle {
+    top: 12px;
+    right: 12px;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+}
+
+/* FONT TIẾNG VIỆT CHO THIỆP NOEL */
+.christmas-greeting,
+.christmas-greeting p,
+.christmas-greeting h1,
+.card-message {
+  font-family: Arial, "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.christmas-greeting h1 {
+  font-family: Georgia, "DejaVu Serif", serif;
+  font-weight: 700;
+}
+
+.card-signature {
+  font-family: "Segoe Print", "Comic Sans MS", cursive;
+  font-style: italic;
 }
